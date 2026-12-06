@@ -1,0 +1,12 @@
+ANS – prepojenie frontend / PHP API / MariaDB
+
+Súbory api/config.php, api/index.php a js/app.js sú pôvodné, nezmenené súbory z ans-frontend.zip. Prepojenie už obsahujú. Nekopírujte starší ANS_backend_PHP.zip cez novšie API.
+
+1. Rozbaľte pôvodný ans-frontend.zip do C:\xampp\htdocs\ans-frontend. Tento balík je doplnok, nie celý web. Priložené súbory sú referenčné; ak už máte rovnaké alebo novšie súbory, neprepisujte ich.
+2. Zapnite Apache a MySQL v XAMPP. V phpMyAdmin vytvorte databázu ans, ak ešte neexistuje, a na prázdnej databáze importujte pôvodný database/ans.sql. Testovacie dáta importujte iba do testovacej databázy (skript maže údaje).
+3. V api/config.php nastavte host, name, user, pass podľa databázového servera. Predvolené údaje sú len pre lokálny XAMPP. Heslo nedávajte do Gitu.
+4. Otvorte http://localhost/ans-frontend/api/index.php?action=list&table=conferences . Očakáva sa HTTP 200 a JSON s poľom data (môže byť prázdne).
+5. Otvorte http://localhost/ans-frontend/index.html?demo=0 . V F12 > Network skontrolujte požiadavky na api/index.php. Musia vracať skutočné JSON odpovede, nie demo dáta. V konzole môžete zavolať realApi("list", {params:{table:"conferences"}}). Táto funkcia neprechádza do demo režimu.
+6. Porovnajte výsledok s tabuľkou conferences v phpMyAdmin. PHP 8.1+ a pdo_mysql sú potrebné.
+
+HTML, CSS, SQL schéma a aplikačná logika sa nemenia. Skutočné pripojenie k vášmu serveru nebolo testované.
